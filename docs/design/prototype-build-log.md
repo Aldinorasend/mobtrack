@@ -47,6 +47,27 @@ were created.
 | Mobile: no Kanban, no drawer, no FAB, 4-tab bottom bar | pass — 10 screens audited, 0 issues; every bar reads Today, Tabs, Calendar, Search |
 | Each device page has a flow starting point, no dead ends | pass — Flow 1 Desktop (93 reactions), Flow 2 Tablet (7), Flow 3 Mobile (47); 0 dead-end screens |
 
+## Calendar sizing pass
+
+The first Calendar build had uneven date cells: the grid was 1102px wide but the
+cells were 160px each, so 7 columns overflowed the container and got clipped.
+Row heights also differed (33px for empty weeks, 113px for the week with entries).
+
+Rebuilt so every date cell is identical:
+
+| Element | Value |
+|---|---|
+| Date cell | 156 x 118 px, all 35 cells identical |
+| Gap between cells and rows | 1 px |
+| Grid width | 1102 px (7 x 156 + 6 x 1) |
+| Day-of-week header | 7 columns at 156 px, aligned to the grid |
+| `MT/CalendarCell` variants | 160 x 140 px, all 7 variants identical |
+| `MT/CalendarEntry` title width | 130 px, no premature truncation |
+
+The mobile agenda was aligned the same way: the level column is a fixed 72 px on
+every card, the due text truncates inside it, every card is 358 x 64 px and the
+sticky date headers are a uniform 28 px with a bottom border.
+
 ## API limitations hit during the build
 
 - `SLIDE_IN` is rejected by this plugin API's reaction validator; the mobile filter sheet overlay uses `DISSOLVE`. The spec asked for `SLIDE_IN` from the bottom. The visual sheet is bottom-anchored and full-height, but the transition type is not as specified.
