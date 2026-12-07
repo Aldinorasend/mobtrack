@@ -30,6 +30,15 @@ per commit, so revisions stay scoped and never pile up at the end.
 
 Types: `chore` for scaffold/baseline, `feat` for feature work.
 
+## Branch strategy
+
+One feature per branch, so work stays isolated and merges stay small.
+
+- Base: `main`.
+- Branch naming: `slicing/<NN>-<slug>` (e.g. `slicing/01-scaffold`).
+- Each step is committed on its branch, reviewed, then merged back to `main`.
+- The next branch starts from `main` after the previous merge.
+
 ## Execution order
 
 ### Step 0 — Commit design baseline
@@ -49,7 +58,8 @@ Files: the 7 modified and 2 untracked files under `docs/design/`.
 chore(scaffold): init Next.js 15 app, tokens, theme, fonts
 ```
 
-- `next@15`, Tailwind CSS v4, shadcn/ui init, Geist and Geist Mono fonts.
+- `next@15`, Tailwind CSS v4, shadcn/ui init, Geist and Geist Mono fonts,
+  TipTap (`@tiptap/react`, `@tiptap/starter-kit`).
 - `globals.css` `@theme` block populated from `tokens.json`.
   `<html lang="en" class="dark">`.
 - A `.light` block populated from `lightOverrides` for future use, not shipped.
@@ -142,7 +152,8 @@ feat(slicing): add Sub Module kanban board
 feat(slicing): add Task detail screen
 ```
 
-- Description edit, metadata rail, logs timeline with type filter and composer,
+- Description edit (TipTap), metadata rail, Before/After section (revision
+  type, screenshot or text), logs timeline with type filter and composer,
   attachments list with upload dropzone and preview.
 - Largest commit. If it feels too big during execution, split it:
   `feat(slicing): add task logs timeline` then
@@ -197,5 +208,5 @@ From `05-slicing.md`:
 
 ## Result
 
-15 commits, one feature each. The Phase B definition of done is the final
-gate.
+One feature per branch (`slicing/<NN>-<slug>`), one commit per branch, merged
+to `main` after review. The Phase B definition of done is the final gate.
