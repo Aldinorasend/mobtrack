@@ -25,17 +25,17 @@ per commit, so revisions stay scoped and never pile up at the end.
 ## Commit convention
 
 ```
-<type>(slicing): <feature>
+feat(<slug>): <summary>
 ```
 
-Types: `chore` for scaffold/baseline, `feat` for feature work.
+Foundation uses `chore(scaffold): <summary>`. Features use `feat(<slug>): <summary>`.
 
 ## Branch strategy
 
 One feature per branch, so work stays isolated and merges stay small.
 
 - Base: `main`.
-- Branch naming: `slicing/<NN>-<slug>` (e.g. `slicing/01-scaffold`).
+- Branch naming: `features/<slug>` (e.g. `features/today`).
 - Each step is committed on its branch, reviewed, then merged back to `main`.
 - The next branch starts from `main` after the previous merge.
 
@@ -68,7 +68,7 @@ chore(scaffold): init Next.js 15 app, tokens, theme, fonts
 ### Step 2 — Shared primitives
 
 ```
-feat(slicing): add shared components and form primitives
+feat(<slug>): add shared components and form primitives
 ```
 
 - `StatusLabel`, `StatusFilterChip`, `DeadlineText`, `ProgressBar`,
@@ -81,7 +81,7 @@ feat(slicing): add shared components and form primitives
 ### Step 3 — App shell + login
 
 ```
-feat(slicing): add app shell and login route
+feat(<slug>): add app shell and login route
 ```
 
 - App `layout.tsx`, sidebar (256px collapsing to 64px rail), top bar, mobile
@@ -94,7 +94,7 @@ feat(slicing): add app shell and login route
 ### Step 4 — Today dashboard
 
 ```
-feat(slicing): add Today dashboard with fixtures
+feat(<slug>): add Today dashboard with fixtures
 ```
 
 - Metric strip, Needs attention (grouped), In progress, right column (By tab,
@@ -106,7 +106,7 @@ feat(slicing): add Today dashboard with fixtures
 ### Step 5 — Tabs list
 
 ```
-feat(slicing): add Tabs overview list
+feat(<slug>): add Tabs overview list
 ```
 
 - Seven-column table, reorder, template entry point, empty state.
@@ -114,7 +114,7 @@ feat(slicing): add Tabs overview list
 ### Step 6 — Tab detail
 
 ```
-feat(slicing): add Tab detail screen
+feat(<slug>): add Tab detail screen
 ```
 
 - Module rows, inline rename, dialogs, overflow menu.
@@ -122,7 +122,7 @@ feat(slicing): add Tab detail screen
 ### Step 7 — Module detail
 
 ```
-feat(slicing): add Module detail screen
+feat(<slug>): add Module detail screen
 ```
 
 - Sub module rows, status line, "Latest child due ..." deadline hint.
@@ -130,7 +130,7 @@ feat(slicing): add Module detail screen
 ### Step 8 — Sub Module list view
 
 ```
-feat(slicing): add Sub Module list view
+feat(<slug>): add Sub Module list view
 ```
 
 - Table plus mobile card rows, footer add row, sort state in the URL.
@@ -138,7 +138,7 @@ feat(slicing): add Sub Module list view
 ### Step 9 — Sub Module kanban board
 
 ```
-feat(slicing): add Sub Module kanban board
+feat(<slug>): add Sub Module kanban board
 ```
 
 - Six columns, dnd-kit, Backlog/Done collapse rail, keyboard move menu,
@@ -149,20 +149,20 @@ feat(slicing): add Sub Module kanban board
 ### Step 10 — Task detail
 
 ```
-feat(slicing): add Task detail screen
+feat(<slug>): add Task detail screen
 ```
 
 - Description edit (TipTap), metadata rail, Before/After section (revision
   type, screenshot or text), logs timeline with type filter and composer,
   attachments list with upload dropzone and preview.
 - Largest commit. If it feels too big during execution, split it:
-  `feat(slicing): add task logs timeline` then
-  `feat(slicing): add task attachments`.
+  `feat(<slug>): add task logs timeline` then
+  `feat(<slug>): add task attachments`.
 
 ### Step 11 — Calendar
 
 ```
-feat(slicing): add Calendar view
+feat(<slug>): add Calendar view
 ```
 
 - Month grid, mobile agenda, filters popover, `+N more` day popover.
@@ -170,7 +170,7 @@ feat(slicing): add Calendar view
 ### Step 12 — Search
 
 ```
-feat(slicing): add Search screen
+feat(<slug>): add Search screen
 ```
 
 - 250ms debounce, URL params, section groups, escaped highlight.
@@ -178,7 +178,7 @@ feat(slicing): add Search screen
 ### Step 13 — Settings
 
 ```
-feat(slicing): add Settings screens
+feat(<slug>): add Settings screens
 ```
 
 - Account, Templates, Data (export/import/danger zone). Sub-nav plus mobile
@@ -187,7 +187,7 @@ feat(slicing): add Settings screens
 ### Step 14 — Responsive + states pass
 
 ```
-feat(slicing): add loading, empty, error states and responsive pass
+feat(<slug>): add loading, empty, error states and responsive pass
 ```
 
 - 390 / 768 / 1440 pass. Loading skeleton, empty, and error states on every
@@ -208,5 +208,5 @@ From `05-slicing.md`:
 
 ## Result
 
-One feature per branch (`slicing/<NN>-<slug>`), one commit per branch, merged
+One feature per branch (`features/<slug>`), one commit per branch, merged
 to `main` after review. The Phase B definition of done is the final gate.
