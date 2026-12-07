@@ -39,8 +39,14 @@ Supporting artifacts:
 
 - `docs/design/DESIGN.md` - Stitch-ready semantic design system synthesized
   from tokens and screen specs.
-- `docs/design/tokens.json` - flat Tailwind v4 token map, dark canonical, light
-  provisional.
+- `docs/design/routes-reference.md` - exhaustive route, sub-view, dialog, and
+  state reference across Desktop, Tablet, and Mobile.
+- `docs/design/stitch-prompts.md` - complete Stitch prompt library for every
+  route, sub-view, breakpoint, dialog, and Light Mode variant.
+- `docs/design/figma-prototype-spec.md` - OpenCode Figma execution guide and
+  prototype wiring specification.
+- `docs/design/tokens.json` - flat Tailwind v4 token map with canonical dark
+  and light values.
 - `docs/design/screenshots/` - one export per approved frame.
 
 ## Execution order

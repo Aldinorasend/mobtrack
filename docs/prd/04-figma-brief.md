@@ -127,7 +127,7 @@ inside screens. Full contract and shadcn mapping in `08-design-system.md`.
 |---|---|
 | AppSidebar | expanded 256, collapsed rail 64; tab row, active, expanded, hover, rail monogram + dot |
 | TopBar | desktop breadcrumb + search + New; mobile back + title + overflow (Settings icon on Today) |
-| BottomTabBar | 4 items (Today, Tabs, Calendar, Search); active with 2px top indicator; safe area |
+| BottomTabBar | 4 items (Today, List, Calendar, Search); active with 2px top indicator; safe area |
 | SettingsNav | desktop sub-nav; mobile select |
 | KanbanColumn | header count + add; empty; drag-over; collapsed 44px rail (Backlog/Done) |
 | KanbanBoard | desktop full-width 6 columns (`220–260px`); tablet 3 visible with horizontal scroll |
@@ -161,7 +161,7 @@ invented tasks.
 
 1. `01 Login`
 2. `02 Today` - inline status menus on task rows
-3. `02b Tabs` - tabs overview list
+3. `02b List` - tabs overview list, table scrolls horizontally
 4. `03 Tab detail` - module list rows, Bug Fixes blocked, one overdue
 5. `04 Module detail` - Feature Development, 3 sub modules, mixed statuses
 6. `05 Sub Module - Board` - Implementation, full-width 6 columns (`220–260px`), one card dragging
@@ -179,12 +179,12 @@ invented tasks.
 
 ### Mobile, 390 x 844, dark
 
-Every mobile frame includes the bottom tab bar: Today, Tabs, Calendar, Search.
+Every mobile frame includes the bottom tab bar: Today, List, Calendar, Search.
 (`Today` top bar shows a Settings icon button on the right.)
 
 1. `01 Login`
 2. `02 Today`
-3. `02b Tabs` - tabs overview list
+3. `02b List` - tabs overview list
 4. `03 Tab detail`
 5. `04 Module detail`
 6. `06 Sub Module - List` - list only, no board, no view switch
@@ -243,7 +243,7 @@ No light-mode frames. Do not duplicate screens for Light.
   - Task detail: attachment placement above logs + `Cmd/Ctrl+V` paste, timeline filter types, auto completion timestamp, attachment limit 10 MB and allowed types, preview behavior.
   - Board: full-width container, collapsible Backlog/Done rails, drag behavior, auto `completed_at` on Done, status menu and move up/down alternative.
   - Calendar: filter behavior, level letters M/S/T, status bar on entry.
-  - Mobile: bottom tab bar destinations (Today, Tabs, Calendar, Search) + Settings in Today top bar, back behavior, board hidden below 768.
+  - Mobile: bottom tab bar destinations (Today, List, Calendar, Search) + Settings in Today top bar, back behavior, board hidden below 768.
   - Lists: row hover reveals secondary actions; primary action always visible.
 - Export one screenshot per frame to `docs/design/screenshots/` after approval.
 - Produce `docs/design/tokens.json` in the flat format defined in

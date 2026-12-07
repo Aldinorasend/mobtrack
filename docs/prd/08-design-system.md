@@ -170,7 +170,7 @@ are mobile `< 768`, tablet `768-1279`, desktop `>= 1280`.
   to a `44px` vertical rail), 3 visible at 768 with horizontal scroll, hidden at
   390.
 - Mobile navigation is a bottom tab bar with four destinations (`Today`,
-  `Tabs`, `Calendar`, `Search`). Settings is accessed from the `Today` top bar.
+  `List`, `Calendar`, `Search`). Settings is accessed from the `Today` top bar.
   No drawer, no floating action button.
 
 ## Component contract
@@ -207,7 +207,7 @@ are mobile `< 768`, tablet `768-1279`, desktop `>= 1280`.
 | `MT/Toast` | Sonner | info, success, danger | bottom right desktop, top mobile |
 | `MT/AppSidebar` | custom | expanded, collapsed | module expansion one level; rail shows tab initial + status dot |
 | `MT/TopBar` | custom | desktop, mobile | Enter or icon click opens `/search` |
-| `MT/BottomTabBar` | custom | 4 items, active | Today, Tabs, Calendar, Search; safe area, `aria-current` |
+| `MT/BottomTabBar` | custom | 4 items, active | Today, List, Calendar, Search; safe area, `aria-current` |
 | `MT/SettingsNav` | custom | desktop sub-nav, mobile select | 3 sections |
 | `MT/KanbanColumn` | custom dnd-kit | empty, drag-over, scrolled, collapsed | add button in header; Backlog/Done collapsible to 44px rail |
 | `MT/KanbanBoard` | custom dnd-kit | desktop, tablet | no mobile variant |

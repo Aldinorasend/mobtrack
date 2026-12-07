@@ -11,7 +11,8 @@ tabs
      └─ sub_modules      (module_id, cascade delete)
          └─ tasks        (sub_module_id, cascade delete)
              ├─ task_logs          (task_id, cascade delete)
-             └─ task_attachments   (task_id, cascade delete)
+             ├─ task_attachments   (task_id, cascade delete)
+             └─ task_changes       (task_id, cascade delete, 0..1 per task)
 
 app_admins   (email allowlist, single row)
 ```
@@ -26,6 +27,9 @@ create type public.node_status as enum
 
 create type public.log_type as enum
   ('obstacle', 'challenge', 'knowledge', 'notes');
+
+create type public.revision_type as enum
+  ('ui', 'functional');
 ```
 
 Order matters for the rollup precedence documented below.
@@ -109,6 +113,32 @@ create table public.task_attachments (
   mime_type    text not null,
   size_bytes   bigint not null check (size_bytes > 0),
   created_at   timestamptz not null default now()
+);
+
+create table public.task_changes (
+  id                   uuid primary key default gen_random_uuid(),
+  task_id              uuid not null unique references public.tasks(id) on delete cascade,
+  revision_type        public.revision_type not null default 'ui',
+  before_text          text,
+  before_storage_path  text,
+  before_file_name     text,
+  before_mime_type     text,
+  before_size_bytes    bigint,
+  after_text           text,
+  after_storage_path   text,
+  after_file_name      text,
+  after_mime_type      text,
+  after_size_bytes     bigint,
+  created_at           timestamptz not null default now(),
+  updated_at           timestamptz not null default now(),
+  constraint task_changes_has_side check (
+    before_text is not null or before_storage_path is not null
+    or after_text is not null or after_storage_path is not null
+  ),
+  constraint task_changes_no_conflict check (
+    (before_text is null or before_storage_path is null)
+    and (after_text is null or after_storage_path is null)
+  )
 );
 
 create table public.app_admins (
@@ -279,6 +309,7 @@ alter table public.sub_modules      enable row level security;
 alter table public.tasks            enable row level security;
 alter table public.task_logs        enable row level security;
 alter table public.task_attachments enable row level security;
+alter table public.task_changes     enable row level security;
 alter table public.app_admins       enable row level security;
 ```
 
@@ -310,7 +341,8 @@ create policy admin_all on public.tabs
   with check (public.is_admin());
 ```
 
-Repeat for `modules`, `sub_modules`, `tasks`, `task_logs`, `task_attachments`.
+Repeat for `modules`, `sub_modules`, `tasks`, `task_logs`, `task_attachments`,
+`task_changes`.
 `app_admins` has RLS enabled and no policy, so only the secret key can read it.
 
 Function `rollup_status` is immutable and needs no table access. Views run with
@@ -329,6 +361,8 @@ Auth settings in Supabase:
 Bucket `task-attachments`, private.
 
 - Path format: `<task_id>/<uuid>-<sanitized_file_name>`.
+- Before/after screenshots use `<task_id>/changes/<uuid>-<sanitized_file_name>`
+  and are separate from the general attachment list.
 - Max file size: 10 MB.
 - Allowed MIME types: `image/png`, `image/jpeg`, `image/webp`, `image/gif`,
   `application/pdf`, `text/plain`, `application/json`.
@@ -363,7 +397,8 @@ One file, `mobtrack-export-YYYY-MM-DD.json`.
     "sub_modules": [],
     "tasks": [],
     "task_logs": [],
-    "task_attachments": []
+    "task_attachments": [],
+    "task_changes": []
   }
 }
 ```
@@ -373,6 +408,8 @@ Rules:
 - `task_attachments` exports metadata only. `storage_path` is included so a
   restore on the same project resolves files; a cross-project restore reports
   missing files instead of failing.
+- `task_changes` exports before/after text and screenshot storage paths as
+  metadata only, with the same restore semantics.
 - Import validates `format` and `version`. Unknown version: reject with a clear
   message.
 - Import mode `replace`: wipe all rows in dependency order, then insert in
@@ -451,7 +488,10 @@ Zod schemas in `src/lib/validators/`:
 - `description`: max 5000 chars, nullable.
 - `dates`: ISO `yyyy-MM-dd` or null. `due_date >= start_date` when both set.
 - `status`: enum, only accepted for tasks.
-- `log body`: trimmed, 1..10000 chars.
+- `log body`: trimmed, 1..10000 chars (rich text, TipTap).
+- Before/after: `revision_type` in `ui` | `functional`; each side is text or a
+  task attachment reference, never both; at least one side present. Text uses
+  TipTap rich text.
 - File: size <= 10 MB, MIME in allowlist.
 - Attempting to set `completed_at` on a non-done task is rejected by the DB
   constraint; the UI never sends it.

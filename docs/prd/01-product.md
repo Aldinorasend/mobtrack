@@ -71,7 +71,7 @@ The product fails if:
    setup. Empty branches are allowed.
 3. Any node is created from its parent screen, in place, without a page reload.
 4. Deadline is a day, not a time. `completed_at` is a timestamp.
-5. Long text is plain text. No rich text editor in v1.
+5. Long text uses the TipTap rich text editor. Line breaks are preserved.
 6. Destructive actions require confirmation and are described in full.
 
 ## Scope of v1
@@ -89,6 +89,8 @@ The product fails if:
 - Derived status and progress on Tab, Module, and Sub Module.
 - Dated log entries on a task: obstacle, challenge, knowledge, notes.
 - Attachments on a task: image or screenshot upload, list, download, delete.
+- Before/after record on a task: optional, classified UI or functional, each
+  side a screenshot or rich text.
 - Today screen: counts, overdue list, due soon, recent completions, per-tab
   progress.
 - Calendar view of all deadlines across every level.

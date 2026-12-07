@@ -14,11 +14,13 @@ lucide-react
 zod react-hook-form @hookform/resolvers
 date-fns
 @dnd-kit/core @dnd-kit/sortable
+@tiptap/react @tiptap/starter-kit
 sonner
 ```
 
-No redraw of shadcn components beyond token wiring. No UI library beyond
-shadcn/ui.
+No redraw of shadcn components beyond token wiring. No UI component library
+beyond shadcn/ui. TipTap is the rich text editor (an editor engine, not a UI
+library) and is the sole exception.
 
 ## Folder structure
 
@@ -46,7 +48,7 @@ src/
     tabs/                           # TabList, TabRow, TabDialog, ApplyTemplateDialog
     modules/                        # ModuleRow, ModuleDialog, ModuleMeta
     sub-modules/                    # SubModuleRow, SubModuleDialog, SubModuleMeta
-    tasks/                          # TaskCard, TaskBoard, TaskBoardColumn, TaskList, TaskRow, TaskDialog, TaskMetaPanel
+    tasks/                          # TaskCard, TaskBoard, TaskBoardColumn, TaskList, TaskRow, TaskDialog, TaskMetaPanel, BeforeAfter
     logs/                           # LogTimeline, LogFilter, TimelineEntry, LogComposer
     attachments/                    # AttachmentList, AttachmentRow, UploadDropzone, AttachmentPreview
     calendar/                       # CalendarMonth, CalendarCell, CalendarEntry, CalendarFilters, MobileAgendaList
@@ -120,6 +122,7 @@ recomputed in the browser. Progress and status come from the database.
 | `createSubModule`, `updateSubModule`, `deleteSubModule`, `moveSubModule` | supports moving to another module |
 | `createTask`, `updateTask`, `deleteTask`, `moveTask` | `moveTask` sets status and position |
 | `createLogEntry`, `updateLogEntry`, `deleteLogEntry` | |
+| `createTaskChange`, `updateTaskChange`, `deleteTaskChange` | before/after, 0..1 per task |
 | `createUploadUrl`, `registerAttachment`, `deleteAttachment` | see upload flow |
 | `applyTemplate(templateId, tabTitle)` | single transaction |
 | `exportMarkdown`, `exportJson` | returns a signed download URL or streams a zip |
@@ -170,6 +173,7 @@ Task skeleton: title, description block, timeline rows, metadata rail.
 | BottomTabBar | `components/layout/mobile-tab-bar.tsx` |
 | ModuleRow | `components/modules/module-row.tsx` |
 | TaskCard | `components/tasks/task-card.tsx` |
+| BeforeAfter | `components/tasks/before-after.tsx` |
 | KanbanColumn | `components/tasks/task-board-column.tsx` |
 | TaskListView | `components/tasks/task-list.tsx` |
 | TaskRow | `components/tasks/task-row.tsx` |

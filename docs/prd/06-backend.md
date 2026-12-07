@@ -32,7 +32,7 @@ Follow the order in `02-data-model.md` section "Migration order". Each file:
 
 - `0001_extensions.sql` - `create extension if not exists pgcrypto; create
   extension if not exists pg_trgm;`
-- `0002_enums.sql` - `node_status`, `log_type`. Use `do $$ ... exception when
+- `0002_enums.sql` - `node_status`, `log_type`, `revision_type`. Use `do $$ ... exception when
   duplicate_object then null; end $$;` so re-runs are safe.
 - `0003_tables.sql` - tables exactly as specified, with checks.
 - `0004_indexes.sql` - as specified.
@@ -84,7 +84,7 @@ No tasks are created.
 
 - Validates `format = 'mobtrack.export'` and `version = 1`, raises otherwise.
 - `p_mode` is `replace` or `merge`.
-- `replace`: `truncate` the six data tables with `restart identity`, then insert
+- `replace`: `truncate` the seven data tables with `restart identity`, then insert
   parent-first.
 - `merge`: insert rows whose id does not exist; count skipped.
 - Returns `{ inserted: {...}, skipped: {...} }`.
@@ -135,7 +135,8 @@ Never return raw Postgres error text to the client.
 `deleteTask`, `deleteSubModule`, `deleteModule`, `deleteTab` and
 `deleteAllData`:
 
-1. Collect attachment `storage_path` values under the target.
+1. Collect attachment `storage_path` values under the target, plus any
+   `before_storage_path` / `after_storage_path` on `task_changes`.
 2. `storage.from('task-attachments').remove(paths)` in batches of 100.
 3. Delete the row, letting the cascade remove children.
 4. If storage removal fails, log it and continue with the row delete. Report
@@ -146,7 +147,7 @@ tables, then reports counts.
 
 ### Export
 
-- `exportJson`: query all six tables with the user client, wrap in the export
+- `exportJson`: query all seven tables with the user client, wrap in the export
   envelope, return a signed URL from a temporary object or stream the file.
 - `exportMarkdown`: query the full tree, build one Markdown string per tab using
   the template in `02-data-model.md`, zip with `jszip` (add dependency), upload
@@ -166,6 +167,8 @@ tables, then reports counts.
 ## Storage details
 
 - Bucket private. No public URL.
+- Before/after screenshots use the same bucket under `<task_id>/changes/` and
+  are removed with the task.
 - Upload signed URL valid 2 minutes, path fixed by the action.
 - Download signed URL valid 10 minutes, generated on demand.
 - Sanitize file names: strip path separators, collapse whitespace, cap at 80

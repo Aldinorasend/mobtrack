@@ -113,6 +113,7 @@ sub module header, module row, tab row, and sidebar.
 | AC-5.12 | Type filter | All plus 4 types, counts correct, filter survives reload |
 | AC-5.13 | Add entry | New entry is focused after submit |
 | AC-5.14 | Empty filter | "No entries of this type yet." |
+| AC-5.15 | Rich text in log body | TipTap formatting renders and survives Markdown export |
 
 ## 6. Attachments
 
@@ -129,6 +130,17 @@ sub module header, module row, tab row, and sidebar.
 | AC-6.9 | Drag and drop zone | Works on desktop; file picker on mobile |
 | AC-6.10 | Attachment counts | Board card and list row show correct counts |
 | AC-6.11 | Image preview | Opens dialog, download works, Escape closes |
+
+## 6b. Before / After
+
+| ID | Check | Expected |
+|---|---|---|
+| AC-6b.1 | Add before/after with text only | Saved, shows in task detail with revision type label |
+| AC-6b.2 | Add screenshot as before/after | Uploads via attachment flow, appears in the cell |
+| AC-6b.3 | Revision type | UI vs Functional label renders correctly |
+| AC-6b.4 | Edit and delete | Works; delete confirms and removes the record |
+| AC-6b.5 | Export | JSON and Markdown include before/after text and attachment reference |
+| AC-6b.6 | Rich text | Before/after text renders TipTap formatting |
 
 ## 7. Kanban and list
 
@@ -192,7 +204,7 @@ sub module header, module row, tab row, and sidebar.
 |---|---|---|
 | AC-11.1 | Markdown export | Zip with one md per tab, correct tree, dates, logs, attachment names |
 | AC-11.2 | Empty sections | Omitted |
-| AC-11.3 | JSON export | Envelope with format, version, exported_at, six arrays |
+| AC-11.3 | JSON export | Envelope with format, version, exported_at, seven arrays |
 | AC-11.4 | JSON roundtrip replace | All data identical after reimport, ids preserved |
 | AC-11.5 | JSON merge | Existing ids skipped, new ids inserted, counts reported |
 | AC-11.6 | Invalid file | Clear error, nothing written |

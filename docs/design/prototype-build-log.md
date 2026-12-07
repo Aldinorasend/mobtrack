@@ -74,10 +74,33 @@ sticky date headers are a uniform 28 px with a bottom border.
 - `overlayPositionType` is read-only on frames, so `MANUAL` overlays could not be set. Overlay destinations are clones of the dialog and sheet frames placed on the same page as their trigger screen; the master frames stay on `06 Dialogs & States`.
 - `overlayRelativePosition` is only accepted for `MANUAL` overlays, so it was omitted everywhere.
 
+## Light-mode desktop prototype (all 11 screens)
+
+Completed as a follow-up. Every desktop screen now has a Light twin plus Light
+overlays, wired with a Dark/Light theme toggle.
+
+| Item | Result |
+|---|---|
+| Light screens | 11 — Login, Today, 02b List, Tab detail, Module detail, Board, Sub Module List, Task detail, Calendar, Search, Settings |
+| Light overlays | 3 — New Tab, New Task, Delete Module |
+| Variable mode | `Light` (`5:1`) set explicitly on all 14 Light frames; 128 bound paints per screen resolve to Light values |
+| Explicit fill remap | 33–35 explicit hex fills per screen (nav sidebar) remapped dark→light via tokens.json lightOverrides |
+| Navigation | Mirrored 83 dark reactions to Light twins; Light sidebar/rows/dialogs all point to Light destinations |
+| Theme toggle | Settings `Appearance → Light` navigates to Settings (Light); Settings (Light) `Appearance → Dark` returns to Settings (dark) |
+
+Technique: `node.clone()` per dark frame → `setExplicitVariableModeForCollection("VariableCollectionId:5:8", "5:1")`
+→ remap unbound SOLID paints by hex map. This plugin API has no
+`setExplicitVariableModes` (plural); the correct method is
+`setExplicitVariableModeForCollection(collectionId, modeId)`.
+
+Light frames sit at y=2000 on `03 Desktop Website`; light overlays at y=3000.
+No new Light values were invented — every remap target comes from
+`tokens.json` `lightOverrides`.
+
 ## Content decisions recorded in `07 Handoff`
 
-- Light mode values are provisional and unverified beyond the 4 verification frames.
-- Only Login, Today, Board and Task detail have Light frames; Calendar, Search, Settings, all Tablet screens and all Mobile screens are Dark only.
+- Light mode now has all 11 desktop screens (was: 4 verification frames only).
+- Tablet and Mobile screens remain Dark only.
 - No Code Connect mapping exists.
 - Icons are vector paths from the Lucide set, not placed library instances.
 - The `M` / `S` / `T` level abbreviations in the calendar are not defined in the requirements.

@@ -47,12 +47,12 @@ that keeps context, and standard dialogs. Nothing decorative carries meaning.
 
 - Sidebar 256px, fixed, collapses to a 64px icon rail. State persists.
 - Sidebar top: product name, collapse button.
-- Sidebar primary navigation, then a `Tabs` section header.
+- Sidebar primary navigation, then a `List` section header.
   - Today (`/`)
-  - Tabs (`/tabs`) — section header links to `/tabs`, followed by the tabs list
+  - List (`/tabs`) — section header links to `/tabs`, followed by the tabs list
   - Calendar (`/calendar`)
   - Search (`/search`)
-  - Tabs list: one row per tab with a status dot, title, and task count. The
+  - List rows: one row per tab with a status dot, title, and task count. The
     active tab expands to show its modules inline, one level only. Modules link
     to the module screen. When collapsed to the `64px` icon rail, each tab
     renders as a compact monogram button with its derived status dot and a
@@ -79,7 +79,7 @@ that keeps context, and standard dialogs. Nothing decorative carries meaning.
   menu for page actions. On `Today`, the back button is replaced by the
   product name and the right side shows a Settings gear icon button linking to
   `/settings`.
-- Bottom tab bar 56px plus safe area: Today, Tabs, Calendar, Search.
+- Bottom tab bar 56px plus safe area: Today, List, Calendar, Search.
   Icon 20px, label 11px, active item uses `accent/text` and a 2px top
   indicator.
 - No drawer, no floating action button. Hierarchy is navigated by drill-down
@@ -106,7 +106,7 @@ that keeps context, and standard dialogs. Nothing decorative carries meaning.
 |---|---|
 | `/login` | Sign in |
 | `/` | Today (dashboard) |
-| `/tabs` | Tabs overview |
+| `/tabs` | List overview |
 | `/tabs/[tabId]` | Tab detail |
 | `/tabs/[tabId]/modules/[moduleId]` | Module detail |
 | `/tabs/[tabId]/modules/[moduleId]/sub-modules/[subModuleId]` | Sub Module detail |
@@ -292,15 +292,15 @@ template" secondary.
 Loading: skeleton for the metric strip, three row skeletons, three right-column
 blocks. Error: inline panel with Retry.
 
-## 2b. Tabs overview - `/tabs`
+## 2b. List overview - `/tabs`
 
 Purpose: browse, reorder, and create top-level Tabs (primary hierarchy entry
-point on mobile; also accessible from the sidebar `Tabs` header on desktop).
+point on mobile; also accessible from the sidebar `List` header on desktop).
 
 Header:
 
-- Breadcrumb: Today / Tabs.
-- Title: "Tabs".
+- Breadcrumb: Today / List.
+- Title: "List".
 - Meta: `N tabs`, `N tasks` total.
 - Primary: "New tab".
 
@@ -310,6 +310,9 @@ Columns: Name (14 medium + one-line description), Status (dot + derived label),
 Progress (bar + `done/total`), Modules (`N modules`), Overdue (`N overdue` when
 > 0), Actions (overflow: Rename, Export tab, Delete tab).
 
+- The table scrolls horizontally. Column widths are fixed so the table is wider
+  than the content area; the viewport clips it and shows a horizontal scrollbar.
+  The Actions column sits past the right edge until the user scrolls.
 - Row opens `/tabs/[tabId]`. Drag handle reorders; menu has Move up/down.
 - Empty: "No tabs yet." Primary "Create tab", secondary "Use Mobile App
   template".
@@ -445,11 +448,20 @@ Header:
 
 Content column:
 
-1. **Description.** Read mode with an Edit action. Edit opens a textarea with
-   Save and Cancel, plain text, line breaks preserved. Empty: "Add a
+1. **Description.** Read mode with an Edit action. Edit opens a TipTap rich
+   text editor with Save and Cancel; line breaks preserved. Empty: "Add a
    description" as a low-emphasis button.
 
-2. **Attachments.** Compact file list placed directly under Description so
+2. **Before / After.** Optional record of what changed, usually a UI change.
+   - Label: "UI revision" or "Functional revision".
+   - Two columns "Before" and "After". Each cell holds one screenshot (image)
+     or a TipTap rich text note, or is empty.
+   - Screenshots upload through the attachment flow but store separately from
+     the general attachment list, under the task's `changes/` storage path.
+   - Omitted until created: a low-emphasis "Add before / after" action.
+   - Delete removes the whole record after confirmation.
+
+3. **Attachments.** Compact file list placed directly under Description so
    screenshots and error traces remain in view while reading or writing logs.
    - Row: 40px thumbnail for images or file-type icon, file name 14, meta
      `PNG · 1.2 MB` in mono 12, download and delete actions.
@@ -459,14 +471,14 @@ Content column:
      Allowed types and 10 MB limit stated once under the section heading.
    - Progress: per-file row with 2px progress bar, replaceable by an error row.
 
-3. **Logs.** One chronological timeline, newest first. Not four tabs.
+4. **Logs.** One chronological timeline, newest first. Not four tabs.
    - Filter row: All, Obstacles, Challenges, Knowledge, Notes. Counts in
      parentheses. Filter is a segmented control, state in the URL.
-   - Composer at the top of the section: type select (default Notes), textarea,
-     "Add entry". `Cmd/Ctrl + Enter` submits. Focus moves to the new entry after
-     add.
+   - Composer at the top of the section: type select (default Notes), TipTap
+     rich text editor, "Add entry". `Cmd/Ctrl + Enter` submits. Focus moves to
+     the new entry after add.
    - Entry: type label 12 with its dot, timestamp `29 Jan 2026, 14:20` in mono
-     muted, body 14 with preserved line breaks, edit and delete actions revealed
+     muted, body 14 rich text (TipTap), line breaks preserved, edit and delete actions revealed
      on hover/focus on desktop and via an always-visible `...` menu on tablet
      and mobile (`< 1280px`).
    - Entries are not boxed. A 1px left rule runs down the timeline.
@@ -484,7 +496,7 @@ Mobile:
 
 - Summary line under the title: status, deadline, and a chevron to expand
   started/finished/parents.
-- Description, attachments, logs follow in that order.
+- Description, before / after, attachments, logs follow in that order.
 - Sticky bottom bar with the primary action for the current section: "Add
   entry" when the composer is focused, otherwise hidden.
 
