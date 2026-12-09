@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  /* Surfaces & borders */
+  --color-surface-base: #0B0C0F;
+  --color-surface-raised: #12141A;
+  --color-surface-sunken: #08090C;
+  --color-border-subtle: #262B36;
+  --color-border-strong: #424A5C;
+
+  /* Text */
+  --color-text-primary: #E6E8EC;
+  --color-text-secondary: #A0A7B4;
+  --color-text-muted: #7E8796;
+  --color-text-inverse: #FFFFFF;
+
+  /* Accent */
+  --color-accent-default: #5A5DE8;
+  --color-accent-hover: #4F46E5;
+  --color-accent-text: #818CF8;
+  --color-accent-subtle: #1B1F3A;
+
+  /* Destructive */
+  --color-destructive-default: #DC2626;
+  --color-destructive-text: #F87171;
+  --color-destructive-subtle: #2A1418;
+
+  /* Focus */
+  --color-focus-ring: #8B93FF;
+
+  /* Status */
+  --color-status-backlog-bg: #1A1D24;
+  --color-status-backlog-fg: #9AA3B2;
+  --color-status-todo-bg: #16202E;
+  --color-status-todo-fg: #7FB2E5;
+  --color-status-in-progress-bg: #1B1F3A;
+  --color-status-in-progress-fg: #A5B4FC;
+  --color-status-review-bg: #241B33;
+  --color-status-review-fg: #C4A7F5;
+  --color-status-blocked-bg: #2E161A;
+  --color-status-blocked-fg: #FF9AA8;
+  --color-status-done-bg: #14251C;
+  --color-status-done-fg: #7FD1A3;
+
+  /* Radius */
+  --radius-input: 6px;
+  --radius-card: 10px;
+  --radius-dialog: 12px;
+  --radius-pill: 999px;
+
+  /* Shadow */
+  --shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.5);
+
+  /* Fonts */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type scale */
+  --text-display: 32px;
+  --text-display--line-height: 40px;
+  --text-display--font-weight: 600;
+  --text-h1: 24px;
+  --text-h1--line-height: 30px;
+  --text-h1--font-weight: 600;
+  --text-h2: 20px;
+  --text-h2--line-height: 26px;
+  --text-h2--font-weight: 600;
+  --text-h3: 16px;
+  --text-h3--line-height: 22px;
+  --text-h3--font-weight: 600;
+  --text-body: 14px;
+  --text-body--line-height: 21px;
+  --text-body--font-weight: 400;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 19px;
+  --text-body-sm--font-weight: 400;
+  /* Aliases used by components */
+  --text-text-xs: 12px;
+  --text-text-xs--line-height: 16px;
+  --text-text-sm: 13px;
+  --text-text-sm--line-height: 19px;
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+  --text-label--font-weight: 500;
+  --text-mono: 12px;
+  --text-mono--line-height: 16px;
+  --text-mono--font-weight: 400;
+}
+
+/* Provisional light overrides — not shipped in v1. */
+.light {
+  --color-surface-base: #FFFFFF;
+  --color-surface-raised: #F7F8FA;
+  --color-surface-sunken: #EEF0F4;
+  --color-border-subtle: #E2E5EA;
+  --color-border-strong: #C8CDD6;
+  --color-text-primary: #12141A;
+  --color-text-secondary: #4B5261;
+  --color-text-muted: #78808F;
+  --color-text-inverse: #FFFFFF;
+  --color-accent-default: #4F46E5;
+  --color-accent-hover: #4338CA;
+  --color-accent-text: #4F46E5;
+  --color-accent-subtle: #EEF0FF;
+  --color-destructive-default: #DC2626;
+  --color-destructive-text: #DC2626;
+  --color-destructive-subtle: #FEF2F2;
+  --color-focus-ring: #6366F1;
+  --color-status-backlog-bg: #F1F3F6;
+  --color-status-backlog-fg: #5B6472;
+  --color-status-todo-bg: #EAF2FB;
+  --color-status-todo-fg: #2563A8;
+  --color-status-in-progress-bg: #EEF0FF;
+  --color-status-in-progress-fg: #4338CA;
+  --color-status-review-bg: #F4EDFF;
+  --color-status-review-fg: #7C3AED;
+  --color-status-blocked-bg: #FDECEE;
+  --color-status-blocked-fg: #B42332;
+  --color-status-done-bg: #EAF6EF;
+  --color-status-done-fg: #1F7A4D;
+  --shadow-overlay: 0 12px 32px rgba(15, 23, 42, 0.12);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface-base);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+  }
+}
